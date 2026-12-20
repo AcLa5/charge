@@ -1,3 +1,7 @@
-# Permalinks format of each content section
+# ===== 各栏目的网址格式 =====
+# :slug 会替换成文章信息栏里的 slug 字段，不写就是文章文件夹名
+
+# 文章（content/post/）的网址格式，当前生成：https://你的域名/p/文件夹名/
 post = "/p/:slug/"
+# 普通页面（content/page/，如归档/搜索/友链）的网址格式，当前生成：https://你的域名/页面名/
 page = "/:slug/"

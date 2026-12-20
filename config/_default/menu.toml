@@ -1,16 +1,28 @@
-# Configure main menu and social menu
-#[[main]]
-#identifier = "home"
-#name = "Home"
-#url = "/"
-#[main.params]
-#icon = "home"
-#newtab = true
+# ===== 导航菜单与社交链接 =====
+# 注意：icon 只能填主题 assets/icons 目录下真实存在的图标名（不带 .svg），
+# 填了不存在的名字（比如 bilibili）会导致构建直接报错失败。
 
+# 主菜单（导航链接），默认注释掉，需要时去掉每行开头的 # 并改内容
+#[[main]]
+#identifier = "home"        # 菜单项唯一标识
+#name = "Home"              # 显示文字
+#url = "/"                  # 链接地址，站内写 / 开头，站外写完整网址
+#[main.params]
+#icon = "home"              # 图标名（可选）
+#newtab = true              # 是否在新标签页打开（true / false）
+
+# 社交链接（显示在左侧栏的图标），可以写多组 [[social]]，每组格式相同
 [[social]]
+    # 唯一标识，可自定
     identifier = "github"
+    # 鼠标悬停时显示的名称
     name       = "GitHub"
+    # 点击跳转的地址
     url        = "https://github.com/AcLa5"
 
     [social.params]
+        # 图标名，可选：brand-github / brand-twitter / link / messages / user / home /
+        # search / tag / categories / archives / rss / clock / date / copyright /
+        # infinity / hash / dots / language / toggle-left / toggle-right /
+        # chevron-left / chevron-right / arrow-back / back
         icon = "brand-github"

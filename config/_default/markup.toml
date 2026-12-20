@@ -1,26 +1,43 @@
-# Markdown renderer configuration
+# ===== Markdown 渲染配置 =====
+
 [goldmark.renderer]
+    # 是否允许在 Markdown 里直接写原始 HTML（true 才不会被转义成文本）
     unsafe = true
 
+# 公式“原样传递”设置（配合 params.toml 的 article.math 使用）
 [goldmark.extensions.passthrough]
+    # 是否开启公式识别
     enable = true
 
-    # LaTeX math support
-    # https://gohugo.io/content-management/mathematics/
+    # LaTeX 数学公式分隔符设置，详见 https://gohugo.io/content-management/mathematics/
     [goldmark.extensions.passthrough.delimiters]
+        # 块级公式（独立成行）的定界符
         block  = [['\[', '\]'], ['$$', '$$']]
+        # 行内公式的定界符
         inline = [['\(', '\)']]
 
+# 文章目录（TOC）生成规则
 [tableOfContents]
+    # 目录收录到几级标题为止（4 = h4）
     endLevel   = 4
+    # 是否给目录编号（1. 2. ...）
     ordered    = true
+    # 从几级标题开始收录（2 = h2，正文一级标题 h1 是文章标题所以从 h2 起）
     startLevel = 2
 
+# 代码块高亮设置
 [highlight]
+    # 高亮样式方式：false = 用 CSS class（支持深浅色切换）；true = 内联样式
     noClasses          = false
+    # 是否启用 ``` 围栏代码块
     codeFences         = true
+    # 没写语言名时是否自动猜测语言
     guessSyntax        = true
+    # 行号从几开始
     lineNoStart        = 1
+    # 是否显示行号
     lineNos            = true
+    # 行号是否单独占一列（表格布局）
     lineNumbersInTable = true
+    # 代码里 Tab 字符的显示宽度
     tabWidth           = 4

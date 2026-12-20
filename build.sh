@@ -28,8 +28,4 @@ echo "Hugo: $(hugo version)"
 git config core.quotepath false
 if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then git fetch --unshallow; fi
 
-if [ -n "${CF_PAGES_URL:-}" ]; then
-  hugo --gc --minify --baseURL "${CF_PAGES_URL}/"
-else
-  hugo --gc --minify
-fi
+hugo --gc --minify

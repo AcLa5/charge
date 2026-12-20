@@ -15,7 +15,7 @@ SortBy              = "default"
     # 版权起始年份（页脚显示 © 起始年份–当前年份）
     since      = 2026
     # 页脚附加文字（可填备案号等，留空不显示）
-    customText = ""
+    customText = "本站已运行 <span id="site-uptime">0</span> 天<script>(function(){var t=new Date("2026-12-18T00:00:00+08:00");var d=Math.floor((Date.now()-t)/864e5);document.getElementById("site-uptime").textContent=d<0?0:d})()</script>"
 
 # ===== 文章日期显示格式 =====
 # 常用值：":date_full" 完整日期（年月日）、":date_medium" 中等、":date_short" 简短

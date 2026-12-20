@@ -18,8 +18,8 @@ SortBy              = "default"
     lastUpdated = ":date_full"
 
 [sidebar]
-    emoji    = "❤️"
-    subtitle = "杂事向、记录向的个人博客."
+    emoji    = "🍥"
+    subtitle = "杂食向、记录向的个人博客."
     avatar   = "img/avatar.png"
 
 [article]

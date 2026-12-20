@@ -20,7 +20,7 @@ SortBy              = "default"
 [sidebar]
     emoji    = "🍥"
     subtitle = "杂食向、记录向的个人博客."
-    avatar   = "img/avatar-1.jpg"
+    avatar   = "img/avatar-2.png"
 
 [article]
     headingAnchor = false

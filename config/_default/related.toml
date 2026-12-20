@@ -1,9 +1,14 @@
-# Related contents configuration
+# ===== 相关文章推荐算法配置 =====
+
+# 是否把比当前文章更新的文章也算作相关文章候选
 includeNewer = true
+# 相关度阈值（0~100），分数越高越严格，匹配到相关文章越少
 threshold    = 60
+# 匹配时是否忽略大小写（false = 区分大小写）
 toLower      = false
 
+# 计算相关度所依据的字段及权重（weight 越大，该字段对相关度影响越大）
 indices = [
-    { name = "tags", weight = 100 },
-    { name = "categories", weight = 200 },
+    { name = "tags", weight = 100 },        # 标签，权重 100
+    { name = "categories", weight = 200 },  # 分类，权重 200
 ]

@@ -1,57 +1,89 @@
-# Pages placed under these sections will be shown on homepage and archive page.
+# ===== 主题外观与行为配置 =====
+
+# 哪些栏目下的页面显示在首页和归档页（对应 content/post）
 mainSections = ["post"]
-# Output page's full content in RSS.
+# RSS 订阅源是否输出文章全文（false 则只输出摘要）
 rssFullContent = true
+# 浏览器标签页小图标，路径相对 assets/ 目录（实际文件 assets/img/favicon.png）
 favicon        = "img/favicon.png"
 
-# Accepted values: "default", "lastmod"
-# default = see https://gohugo.io/quick-reference/glossary/#default-sort-order
-# lastmod = sort by last modified date, in descending order
+# 文章列表排序方式，可选 "default"（按发布日期倒序）或 "lastmod"（按最后修改时间倒序）
 SortBy              = "default"
 
+# ===== 页脚 =====
 [footer]
+    # 版权起始年份（页脚显示 © 起始年份–当前年份）
     since      = 2026
+    # 页脚附加文字（可填备案号等，留空不显示）
     customText = ""
 
+# ===== 文章日期显示格式 =====
+# 常用值：":date_full" 完整日期（年月日）、":date_medium" 中等、":date_short" 简短
 [dateFormat]
+    # 文章“发布于”的日期格式
     published   = ":date_full"
+    # 文章“更新于”的日期格式
     lastUpdated = ":date_full"
 
+# ===== 侧栏个人信息 =====
 [sidebar]
+    # 头像右下角的小徽标（emoji），留空则不显示
     emoji    = ""
+    # 站名下方的一句话简介
     subtitle = "杂食向、记录向的个人博客."
+    # 头像图片路径，相对 assets/ 目录（实际文件 assets/img/avatar-2.png）
     avatar   = "img/avatar-2.png"
 
+# ===== 文章页 =====
 [article]
+    # 鼠标悬停标题时是否显示可复制的 # 锚点链接
     headingAnchor = false
+    # 是否启用数学公式渲染（KaTeX）；需要写公式时才开 true
     math          = false
+    # 是否显示预计阅读时间
     readingTime   = true
 
+    # 文章底部授权声明
     [article.license]
+        # 是否显示授权声明
         enabled = true
+        # 授权声明显示的文字
         default = "本文采用 CC BY-NC-SA 4.0 许可协议"
 
+# ===== 侧栏组件 =====
 [widgets]
+    # 首页侧栏显示的组件及顺序，type 只能写英文标识：
+    # search 搜索框 / archives 归档 / categories 分类 / tag-cloud 标签云
     homepage = [
-        { type = "search" },
-        { type = "archives", params = { limit = 5 } },
-        { type = "categories", params = { limit = 10 } },
-        { type = "tag-cloud", params = { limit = 10 } },
+        { type = "search" },                                   # 搜索框
+        { type = "archives", params = { limit = 5 } },         # 归档，最多列 5 项
+        { type = "categories", params = { limit = 10 } },      # 分类，最多列 10 项
+        { type = "tag-cloud", params = { limit = 10 } },       # 标签云，最多列 10 个
     ]
+    # 文章页侧栏组件：toc = 文章目录（删掉这项文章右侧目录消失）
     page = [{ type = "toc" }]
 
+# ===== 社交分享卡片（Open Graph / Twitter Card） =====
 [opengraph.twitter]
+    # 你的 X（Twitter）账号名，没有就留空
     site = ""
+    # 分享卡片样式：summary_large_image 大图卡片 / summary 小卡片
     card = "summary_large_image"
 
+# ===== 深浅色主题 =====
 [colorScheme]
+    # 是否显示深浅色切换按钮（侧栏）
     toggle  = true
+    # 默认配色："auto" 跟随系统 / "light" 浅色 / "dark" 深色
     default = "auto"
 
-## Comments
+# ===== 评论区 =====
 [comments]
+    # 是否开启文章底部评论区
     enabled  = false
+    # 评论系统类型（目前仅配了 disqus；换 giscus/Waline 等属于另一项改造）
     provider = "disqus"
 
-    # See all the available configurations at https://github.com/CaiJimmy/hugo-theme-stack/blob/master/config/_default/params.toml
-    # Copy the configurations you need from there and paste it here.
+    # 更多可选配置见主题仓库：
+    # https://github.com/CaiJimmy/hugo-theme-stack/blob/master/config/_default/params.toml
+    # 需要哪项就复制过来粘贴到本节下面

@@ -1,2 +1,5 @@
+# ===== 主题模块（Hugo Modules） =====
+# 站点通过 Hugo Modules 引入主题；换主题或升级大版本时改这里
 [[imports]]
+    # 主题模块路径及版本（v4 表示主题第 4 大版本）
     path = "github.com/CaiJimmy/hugo-theme-stack/v4"

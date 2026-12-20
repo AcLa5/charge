@@ -11,8 +11,8 @@ title   = "锕镧之家"
 
 # ===== 主题界面语言 =====
 # 可选值见 https://github.com/CaiJimmy/hugo-theme-stack/tree/master/i18n
-# 默认内容语言，决定主题自带按钮文字用哪套翻译（中文填 zh-cn）
-defaultContentLanguage = "zh-cn"
+# 默认内容语言，决定主题自带按钮文字用哪套翻译（中文填 zh）
+defaultContentLanguage = "zh"
 
 # 是否按中日韩语言规则统计字数（中文站要开，否则字数/阅读时间/摘要不准）
 hasCJKLanguage = true

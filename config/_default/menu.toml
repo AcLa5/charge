@@ -14,11 +14,3 @@
 
     [social.params]
         icon = "brand-github"
-
-[[social]]
-    identifier = "bilibili"
-    name       = "bilibili"
-    url        = "https://space.bilibili.com/433461839"
-
-    [social.params]
-        icon = "bilibili"

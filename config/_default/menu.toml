@@ -16,9 +16,9 @@
         icon = "brand-github"
 
 [[social]]
-    identifier = "twitter"
-    name       = "Twitter"
-    url        = "https://twitter.com"
+    identifier = "bilibili"
+    name       = "bilibili"
+    url        = "https://space.bilibili.com/433461839"
 
     [social.params]
-        icon = "brand-twitter"
+        icon = "bilibili"

@@ -2,10 +2,10 @@
 # ===== 文章信息栏（两条 --- 之间，格式必须是英文半角） =====
 
 # 文章标题（必填）；标题里有冒号、# 等符号时要用英文双引号包起来，如 "你好：世界"
-title: 无编码基础的AI辅助+HUGO+Cloudflare个人博客网站建立
+title: 无编程基础的AI辅助+HUGO+Cloudflare个人博客网站建立
 
 # 摘要（建议填），显示在首页文章卡片和搜索结果里
-description: 没有任何编程基础，也能轻松创建个人博客
+description: 没有任何编程基础的我，创建个人博客的经历。算不上教程，仅供参考。
 
 # 发布日期（必填），格式 2026-12-20 或 2026-12-20 10:30；决定排序和归到哪一年
 date: 2026-12-21
@@ -30,54 +30,63 @@ draft: false
 # slug: test
 ---
 
-<!-- ===== 正文开始，以下是常用写法的示例，正式写作时把这些注释和示例删掉即可 ===== -->
+# 以下为正文（段落末端的\为换行符号）
 
-Hugo是一个基于Go语言开发的静态网站生成器，专注于快速生成高效的静态网站。它支持多种模板和主题，能够将Markdown文件转换为完整的网站，非常适合用于博客、文档网站等场景。
-在AI时代，虽然几句话就能让AI帮你干好创建个人博客的事，但是本着不造轮子的基准，我还是喜欢在github使用现成的。以下是我创建这个博客的经历。
+HUGO是一个基于Go语言开发的静态网站生成器，专注于快速生成高效的静态网站，非常适合用于博客、文档网站等场景。
+
+在AI时代，虽然几句话就能让AI帮你干好创建个人博客的事，但是本人没有编程基础，看不懂AI的“暗箱操作”，所以我选择github上开源的模板。以下是我创建这个博客的经历。
 
 ## 创建github账号
-[github链接](https://github.com/)
-访问gihub不一定要付费梯子，一些免费的加速器也能用。
-github是全球最大、最主流的开源代码托管平台。这个博客的代码就托管在github上
+首先前往[github](https://github.com/)创建一个账号。访问gihub不一定要付费梯子，一些免费的加速器也能用。\
+github是全球最大、最主流的开源代码托管平台。这个[博客的代码](https://github.com/AcLa5/charge)就托管在github上，博客的新建或修改就源于里面代码的新增或修改。
 
-## 复制HUGO仓库
-gitHub上一个项目对应一个仓库，可以新建or复制其他开源项目来创建属于自己的仓库，但需要遵守该项目的开源协议，不能冒充为原创。
-我复制了HUGO的开源项目作为这个博客的初始代码，并在此基础上调整设定，新增文章，即该博客使用HUGO构建。
- [HUGO开源项目](https://example.com)
- 不修改HUGO初始代码，出来的网页是这样的[示例链接](https://example.com)
-这里演示加粗 **加粗文字**、斜体 *斜体文字*、`行内代码` 和链接 [示例链接](https://example.com)。
+## 使用公开模板创建博客仓库
+github上一个项目对应一个仓库，可以新建or复制其他开源公开模板来创建属于自己的仓库，但需要遵守该项目的开源协议，不能冒充为原创。\
+我复制了[hugo-theme-stack-starter](https://github.com/CaiJimmy/hugo-theme-stack-starter)的公开模板创建一个仓库，作为这个博客的代码仓库。使用该公开模板作为博客需要署名，就是本博客尾端的 *使用 Hugo 构建、主题 Stack 由 Jimmy 设计* 。\
+在不修改仓库初始代码的情况下，部署出来的博客是[这样的](https://starter.stack.cai.im/)
 
-## stack主题
-
-## 中文备注
-由于我并没有代码基础，所以我让AI查看我的仓库，让它在每一条可修改的点上加上"#中文备注"，这样我就能看懂了，不需要多少编码基础，会认几个英文单词最好。
-
-## Cloudflare Pages静态网站托管
-Cloudflare Pages是一个免费易用的静态网站托管服务。 我们在Github上创建一个仓库，把网站内容丢进去，然后 …阅读更多
-## 列表
-无序列表：
-
-- 第一项
-- 第二项
-
-有序列表：
-
-1. 第一步
-2. 第二步
-
-## 引用
-
-> 这是一段引用文字。
-
-## 表格
-
-| 列一 | 列二 |
-|------|------|
-| 内容 | 内容 |
-
-## 代码块
-
-<!-- 开头那行三个反引号后可加语言名，如 python、bash，会有语法高亮 -->
-
+## Cloudflare Pages静态网站托管预处理
+Cloudflare Pages是一个免费易用的静态网站托管服务，它可以把github里的源码自动构建成网页并发布到网上。每次在github上更新代码，它都会自动更新（会有几分钟延迟）。\
+预处理1：禁用模板的“部署到 GitHub Pages”的工作流。这里用Cloudflare 后它就用不上了，每次提交还会跑一次并报错。打开博客仓库的Actions，禁用自带的Build and deploy工作流即可。、
+预处理2：给仓库加一个构建脚本 build.sh。因为Cloudflare 默认自带的 Hugo 版本比较旧，而 Stack 这个主题要求新版本。在master下新建build.sh文件，代码如下：
 ```python
-print("Hello, World!")
+#!/usr/bin/env bash
+set -euo pipefail
+
+DART_SASS_VERSION=1.108.2
+GO_VERSION=1.25.5
+HUGO_VERSION=0.171.2
+export TZ=Asia/Shanghai
+
+mkdir -p "${HOME}/.local"
+
+curl -fsSLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+export PATH="${HOME}/.local/dart-sass:${PATH}"
+
+curl -fsSLJO "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz"
+tar -C "${HOME}/.local" -xf "go${GO_VERSION}.linux-amd64.tar.gz"
+export PATH="${HOME}/.local/go/bin:${PATH}"
+
+curl -fsSLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+mkdir -p "${HOME}/.local/hugo"
+tar -C "${HOME}/.local/hugo" -xf "hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+export PATH="${HOME}/.local/hugo:${PATH}"
+
+echo "Dart Sass: $(sass --version)"
+echo "Go: $(go version)"
+echo "Hugo: $(hugo version)"
+
+git config core.quotepath false
+if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then git fetch --unshallow; fi
+
+hugo --gc --minify
+
+
+## 创建 Pages 项目并连接 GitHub
+前往[Cloudflare](https://dash.cloudflare.com/sign-up)注册免费账号后，在Workers 和 Pages一栏创建来自github的项目。Cloudflare现在会优先引导新用户使用 Workers，要坚定地选择Pages。\
+此后即可授权博客仓库至Pages项目，生产分支选master，构建命令填bash build.sh。成功后页面会给出一个https://xxxx.pages.dev的网址，点开就是部署的博客了。
+
+## 其他
+由于我并没有代码基础，所以我让AI查看这个博客的仓库，让它在每一条可修改的点上加上"#中文备注"，这样我就能看懂了，不需要编程基础。\
+

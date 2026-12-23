@@ -1,7 +1,7 @@
 # ===== 站点全局配置 =====
 
 # 站点正式网址（用于生成 canonical、RSS、sitemap 里的绝对链接，末尾要带斜杠）
-baseurl = "https://charge-3r3.pages.dev/"
+baseurl = "https://aclablog.top/"
 
 # 地区/语言标记，影响日期格式等（与 defaultContentLanguage 保持一致即可）
 locale  = "zh-cn"

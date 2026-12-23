@@ -42,7 +42,7 @@ github是全球最大、最主流的开源代码托管平台。这个[博客的�
 
 ## 使用公开模板创建博客仓库
 github上一个项目对应一个仓库，可以新建or复制其他开源公开模板来创建属于自己的仓库，但需要遵守该项目的开源协议，不能冒充为原创。\
-我复制了[hugo-theme-stack-starter](https://github.com/CaiJimmy/hugo-theme-stack-starter)的公开模板创建一个仓库，作为这个博客的代码仓库。使用该公开模板作为博客需要署名，就是本博客尾端的“ *使用 Hugo 构建、主题 Stack 由 Jimmy 设计* ”。\
+我复制了[hugo-theme-stack-starter](https://github.com/CaiJimmy/hugo-theme-stack-starter)的公开模板创建一个仓库，作为这个博客的代码仓库。使用该公开模板作为博客需要署名，就是本博客尾端的“*使用 Hugo 构建、主题 Stack 由 Jimmy 设计* ”。\
 在不修改仓库初始代码的情况下，部署出来的博客是[这样的](https://starter.stack.cai.im/)
 
 ## Cloudflare Pages静态网站托管预处理
@@ -90,5 +90,5 @@ hugo --gc --minify
 此后即可授权博客仓库至Pages项目，生产分支选master，构建命令填bash build.sh。成功后页面会给出一个https://xxxx.pages.dev的网址，点开就是部署的博客了。
 
 ## 其他
-由于我并没有代码基础，所以我让AI查看这个博客的仓库，让它在每一条可修改的点上加上"#中文备注"，这样我就能看懂了，不需要编程基础。\
-
+由于我并没有代码基础，所以我让AI查看这个博客的仓库，让它在每一条可修改的点上加上"#中文备注"。这样我就能直接看懂了，不需要编程基础，这篇内容我都是直接在github上写的。\
+整个过程AI可能参考了很多人的教程然后才教的我，可惜我也不知道AI到底参考了谁的教程。所以在此一并感谢所有原意写教程的博主。

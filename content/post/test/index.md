@@ -11,7 +11,7 @@ description: 无任何编程基础的我，创建个人博客的经历。仅供�
 date: 2026-12-21
 
 # 封面图（可选）：图片放同一文件夹后写文件名；没有封面图就不要写这行
-# image: cover.jpg
+image: cover.jpg
 
 # 分类（可选）：会出现在右侧栏“分类”里
 categories:
@@ -27,7 +27,7 @@ tags:
 draft: false
 
 # 自定义网址最后一段（可选）：不写就用文件夹名 test
-# slug: hugo-cloudflare-blog
+slug: hugo-cloudflare-blog
 ---
 
 <!-- 以下为正文 -->
@@ -103,6 +103,6 @@ hugo --gc --minify
 
 我去某平台购买了.top域名（本博客唯一花钱的地方，平台基础价格34元一年），随后在Cloudflare更换域名。只需要买域名和完成实名认证，不需要服务器和解析（网页由 Cloudflare Pages 托管，解析也由 Cloudflare 自动完成）。原域名<https://charge-3r3.pages.dev/> 依然可以访问本站。
 
-每篇博客的代码是以.md（Markdown）格式保存的，后续可以使用Markdown编辑器写博客文章，可以实时渲染格式，写作体验更好。
+博客每篇文章是以.md（Markdown）格式保存的，后续可以使用Markdown编辑器写博客文章，可以实时渲染格式，写作体验更好。
 
 整个过程AI可能参考了很多人的教程然后才教的我，可惜我也不清楚AI到底参考了谁的教程，所以在此一并感谢写过教程的博主。

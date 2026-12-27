@@ -94,9 +94,9 @@ hugo --gc --minify
 
 ![Cloudflare创建Pages页面1](Pages1.png)
 ![Cloudflare创建Pages页面2](Pages2.png)
-此后即可授权博客仓库至Pages项目，生产分支选master，构建命令填bash build.sh。成功后页面会给出一个 https://xxxx.pages.dev 的网址，点开就是部署的博客了。
+此后即可授权博客仓库至Pages项目，生产分支选master，构建命令填bash build.sh。成功后页面会给出一个https://xxxx.pages.dev的网址，点开就是部署的博客了。
 
-以上博客就创建好了。如果就用 https://xxxx.pages.dev 当域名，全程是无需付费的。
+以上博客就创建好了。如果就用https://xxxx.pages.dev当域名，全程是无需付费的。
 
 ## 其他
 由于我并没有代码基础，所以我让AI查看这个博客的仓库，让它在每一条可修改的点上加上“#中文备注”。这样我就能直接看懂了，不需要编程基础。

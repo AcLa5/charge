@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD3F0"/>
+      <stop offset="100%" stop-color="#3FA9D6"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="100%" stop-color="#E8E1D4"/>
+    </linearGradient>
+    <linearGradient id="bodyFade" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#EAF9FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#EAF9FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 岸边地面 -->
+  <rect width="1200" height="400" fill="url(#deck)"/>
+
+  <!-- 泳池水体 -->
+  <rect x="190" y="158" width="1010" height="242" fill="url(#pool)"/>
+
+  <!-- 池沿白边 -->
+  <rect x="176" y="140" width="1024" height="24" rx="12" fill="#FFFFFF"/>
+  <rect x="176" y="140" width="1024" height="24" rx="12" fill="none" stroke="#D8D2C6" stroke-width="3"/>
+
+  <!-- 水波 -->
+  <path d="M210 200 C300 184, 380 218, 470 200 C560 182, 640 218, 730 200 C820 182, 900 218, 990 200 C1060 186, 1130 210, 1180 200"
+        fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  <path d="M210 300 C300 284, 380 318, 470 300 C560 282, 640 318, 730 300 C820 282, 900 318, 990 300 C1060 286, 1130 310, 1180 300"
+        fill="none" stroke="#BDE8FA" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M210 350 C300 336, 380 366, 470 350 C560 336, 640 366, 730 350 C820 336, 900 366, 990 350 C1060 338, 1130 360, 1180 350"
+        fill="none" stroke="#D6F2FC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- 泳道线 -->
+  <line x1="230" y1="330" x2="1160" y2="330" stroke="#F4A261" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <g fill="#F4A261">
+    <circle cx="250" cy="330" r="6"/>
+    <circle cx="310" cy="330" r="6"/>
+    <circle cx="370" cy="330" r="6"/>
+    <circle cx="430" cy="330" r="6"/>
+    <circle cx="490" cy="330" r="6"/>
+    <circle cx="550" cy="330" r="6"/>
+    <circle cx="610" cy="330" r="6"/>
+    <circle cx="670" cy="330" r="6"/>
+    <circle cx="730" cy="330" r="6"/>
+    <circle cx="790" cy="330" r="6"/>
+    <circle cx="850" cy="330" r="6"/>
+    <circle cx="910" cy="330" r="6"/>
+    <circle cx="970" cy="330" r="6"/>
+    <circle cx="1030" cy="330" r="6"/>
+    <circle cx="1090" cy="330" r="6"/>
+    <circle cx="1150" cy="330" r="6"/>
+  </g>
+
+  <!-- 扶梯 -->
+  <g stroke="#D9E3E8" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M1070 140 C1070 190, 1050 200, 1050 250"/>
+    <path d="M1110 140 C1110 190, 1130 200, 1130 250"/>
+    <line x1="1050" y1="200" x2="1130" y2="200"/>
+    <line x1="1050" y1="230" x2="1130" y2="230"/>
+  </g>
+
+  <!-- ============ 岸上的人（侧身站立，面朝泳池） ============ -->
+  <g>
+    <ellipse cx="90" cy="352" rx="36" ry="8" fill="#000000" opacity="0.10"/>
+
+    <!-- 腿 -->
+    <line x1="82" y1="290" x2="76" y2="348" stroke="#2D4A5E" stroke-width="11" stroke-linecap="round"/>
+    <line x1="98" y1="290" x2="104" y2="348" stroke="#2D4A5E" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- 身体 -->
+    <rect x="74" y="180" width="32" height="112" rx="16" fill="#2D4A5E"/>
+
+    <!-- 手臂（自然下垂） -->
+    <line x1="78" y1="205" x2="70" y2="262" stroke="#2D4A5E" stroke-width="9" stroke-linecap="round"/>
+    <line x1="102" y1="205" x2="112" y2="252" stroke="#2D4A5E" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- 头 -->
+    <circle cx="90" cy="156" r="22" fill="#F2C9A0"/>
+    <!-- 头发（侧身朝右：覆盖头顶 + 后脑左侧） -->
+    <path d="M68 154 C68 132, 112 132, 112 156 C112 148, 104 140, 90 140 C78 140, 70 146, 68 154 Z" fill="#2D4A5E"/>
+    <path d="M68 154 C66 162, 68 170, 74 174 C72 168, 72 160, 74 154 Z" fill="#2D4A5E"/>
+    <!-- 鼻子（朝右的小突起） -->
+    <path d="M112 156 C116 157, 116 160, 112 161 Z" fill="#E8B78C"/>
+  </g>
+
+  <!-- ============ 水中游泳的人（自由泳朝右） ============ -->
+  <g>
+    <!-- 水下的身体（向左淡出） -->
+    <ellipse cx="700" cy="274" rx="78" ry="15" fill="url(#bodyFade)"/>
+
+    <!-- 腿打水水花 -->
+    <path d="M610 268 C618 256, 634 258, 638 270" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    <path d="M598 282 C610 274, 626 278, 632 288" fill="none" stroke="#DFF5FF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="606" cy="256" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="622" cy="248" r="2.5" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="634" cy="256" r="3" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- 后臂（移臂出水的另一只手） -->
+    <path d="M752 250 C738 240, 726 234, 714 230" fill="none" stroke="#F2C9A0" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="712" cy="229" r="8" fill="#F2C9A0"/>
+
+    <!-- 头部 -->
+    <circle cx="768" cy="230" r="24" fill="#F2C9A0"/>
+    <!-- 泳帽（覆盖上半头） -->
+    <path d="M744 232 A 24 24 0 0 1 792 232 Z" fill="#F4A261"/>
+    <!-- 泳帽带 -->
+    <path d="M744 232 C752 226, 784 226, 792 232" fill="none" stroke="#E08A3C" stroke-width="3" stroke-linecap="round"/>
+    <!-- 泳镜 -->
+    <ellipse cx="784" cy="232" rx="6" ry="4" fill="#2D4A5E"/>
+
+    <!-- 前伸的手臂 -->
+    <path d="M790 252 C820 238, 848 226, 876 220" fill="none" stroke="#F2C9A0" stroke-width="13" stroke-linecap="round"/>
+    <!-- 手掌 -->
+    <circle cx="880" cy="218" r="9" fill="#F2C9A0"/>
+
+    <!-- 头部周围水花 -->
+    <path d="M738 252 C748 244, 762 246, 770 254" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M796 250 C806 244, 818 246, 824 254" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="742" cy="244" r="3" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="812" cy="242" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- 水面遮挡波浪（盖住身体下部） -->
+    <path d="M686 262 C712 250, 744 268, 778 258 C806 250, 830 262, 858 254"
+          fill="none" stroke="#8FD3F0" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>
